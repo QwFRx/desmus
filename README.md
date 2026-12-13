@@ -77,49 +77,32 @@ desmus/
 ├── requirements.txt
 ├── ruff.toml        # lint configuration
 ├── banner.jpg       # README banner
+├── docs/screenshots/  # README screenshots
 ├── exports/          # default PNG and workspace output
 └── README.md
 ```
 
 ## Screenshots
 
-<!-- Replace the placeholders below with your own screenshots. -->
-
 ### Dark theme
 
-<!--
 ![Desmus dark theme](docs/screenshots/desmus-dark.png)
 _Dark theme with trigonometric, polynomial and inequality plots._
--->
-
-_Placeholder — add a dark-theme screenshot here._
 
 ### Light theme
 
-<!--
 ![Desmus light theme](docs/screenshots/desmus-light.png)
 _Light theme with parameter sliders and derivative overlay._
--->
-
-_Placeholder — add a light-theme screenshot here._
 
 ### Parameters & derivative
 
-<!--
 ![Desmus parameter animation](docs/screenshots/desmus-parameters.png)
 _Animated parameters and a symbolic derivative plotted alongside the function._
--->
-
-_Placeholder — add a parameter/derivative screenshot here._
 
 ### Russian interface
 
-<!--
 ![Desmus Russian UI](docs/screenshots/desmus-ru.png)
 _Instant Russian localization of the full interface._
--->
-
-_Placeholder — add a Russian-UI screenshot here._
 
 ## Notes
 

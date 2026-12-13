@@ -792,28 +792,35 @@ class GraphCanvas(QWidget):
                 best_distance = distance
                 best = {"x": x, "y": y, "kind": kind, "color": color}
 
-        values = self.param_values()
-        for expression in self.expressions:
-            if not expression.visible or not expression.valid:
-                continue
-            if expression.kind == "point":
-                xy = expression.point_xy(values)
-                if xy is None:
+        keypoint_priority = best is not None and best_distance < 10.0
+        if not keypoint_priority:
+            values = self.param_values()
+            for expression in self.expressions:
+                if not expression.visible or not expression.valid:
                     continue
-                pos = self.to_screen(*xy)
-                distance = math.hypot(pos.x() - point.x(), pos.y() - point.y())
-                if distance < best_distance:
+                if expression.kind == "point":
+                    xy = expression.point_xy(values)
+                    if xy is None:
+                        continue
+                    pos = self.to_screen(*xy)
+                    distance = math.hypot(pos.x() - point.x(), pos.y() - point.y())
+                    if distance < best_distance:
+                        best_distance = distance
+                        best = {
+                            "x": xy[0],
+                            "y": xy[1],
+                            "kind": "curve",
+                            "color": expression.color,
+                        }
+                    continue
+                y = expression.value_at(wx, values)
+                if y is None:
+                    continue
+                py = self._pixel_y(np.array([y]))[0]
+                distance = abs(py - point.y())
+                if distance < best_distance and math.isfinite(distance):
                     best_distance = distance
-                    best = {"x": xy[0], "y": xy[1], "kind": "curve", "color": expression.color}
-                continue
-            y = expression.value_at(wx, values)
-            if y is None:
-                continue
-            py = self._pixel_y(np.array([y]))[0]
-            distance = abs(py - point.y())
-            if distance < best_distance and math.isfinite(distance):
-                best_distance = distance
-                best = {"x": wx, "y": y, "kind": "curve", "color": expression.color}
+                    best = {"x": wx, "y": y, "kind": "curve", "color": expression.color}
 
         self._snap = best
         if best is None:
