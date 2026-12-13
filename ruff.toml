@@ -1,0 +1,5 @@
+# Numerical evaluation and canvas rendering deliberately guard broad
+# exceptions: one bad expression or a numerical edge case must never take
+# the whole scene down while drawing. The remaining rules stay enforced.
+[lint]
+ignore = ["BLE001", "S112", "TRY004"]
